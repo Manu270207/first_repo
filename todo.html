@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>to do list</title>
+    </head>
+    <body>
+        <h1>task manager</h1>
+        <form>
+            <input type="text" id="task" placeholder="enter a new task">
+            <button type="button" onclick="add(this)">add task</button>
+        </form>
+        <ul id="list">
+            <li>
+                <input type="checkbox" onclick="mark(this)">
+            </li>
+        </ul>
+        <script>
+            function add(){
+                const t = document.getElementById("task").value;
+                if(t!==""){
+                    const l = document.getElementById("list");
+                    const newitem = document.createElement("li");
+                    newitem.innerHTML = t;
+                    newitem.setAttribute("onclick","remove(this)");
+                    l.appendChild(newitem);
+                    input.value = "";
+                }
+            }
+            function remove(item){
+                item.remove();
+            }
+            function mark(){
+                
+            }
+        </script>
+    </body>
+</html>

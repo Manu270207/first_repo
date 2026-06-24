@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Strength Meter</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .strength-container {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s, background-color 0.3s;
+        }
+    </style>
+</head>
+<body class="p-5 bg-light">
+
+    <div class="card shadow w-50 mx-auto">
+        <div class="card-body">
+            <h3 class="card-title text-center mb-4">Create Password</h3>
+            
+            <form id="passForm" onsubmit="event.preventDefault(); alert('Success!');">
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="password" class="form-control" onkeyup="checkStrength()">
+                </div>
+
+                <div class="strength-container">
+                    <div id="meter" class="strength-bar"></div>
+                </div>
+                
+                <p id="message" class="mt-2 text-muted small">Type a password...</p>
+                <button id="submitBtn" type="submit" class="btn btn-primary w-100 mt-3" disabled>Submit</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function checkStrength() {
+            const password = document.getElementById("password").value;
+            const meter = document.getElementById("meter");
+            const msg = document.getElementById("message");
+            const btn = document.getElementById("submitBtn");
+
+            // --- 1. Initialize Counters ---
+            let hasUpper = false;
+            let hasLower = false;
+            let hasDigit = false;
+            let hasSpecial = false;
+
+            // --- 2. Loop through every character manually ---
+            for (let i = 0; i < password.length; i++) {
+                let char = password[i];
+
+                if (char >= 'A' && char <= 'Z') {
+                    hasUpper = true;
+                } 
+                else if (char >= 'a' && char <= 'z') {
+                    hasLower = true;
+                } 
+                else if (char >= '0' && char <= '9') {
+                    hasDigit = true;
+                } 
+                else {
+                    // If it's not a letter or number, it MUST be a special character
+                    hasSpecial = true;
+                }
+            }
+
+            // --- 3. Apply the Logic (Hardest to Easiest) ---
+            
+            // STRONG: Length >= 8, Upper, Lower, Digit, Special
+            if (password.length >= 8 && hasUpper && hasLower && hasDigit && hasSpecial) {
+                meter.style.width = "100%";
+                meter.style.backgroundColor = "green";
+                msg.innerHTML = "Strong";
+                btn.disabled = false; // ENABLE Button
+            }
+            // MEDIUM: Length >= 6, Upper, Lower, Digit
+            else if (password.length >= 6 && hasUpper && hasLower && hasDigit) {
+                meter.style.width = "66%";
+                meter.style.backgroundColor = "orange";
+                msg.innerHTML = "Medium";
+                btn.disabled = true;
+            }
+            // WEAK: Length >= 6 (and mostly lowercase as per prompt)
+            else if (password.length >= 6) {
+                meter.style.width = "33%";
+                meter.style.backgroundColor = "red";
+                msg.innerHTML = "Weak";
+                btn.disabled = true;
+            }
+            // TOO SHORT
+            else {
+                meter.style.width = "0%";
+                meter.style.backgroundColor = "grey";
+                msg.innerHTML = "Too Short";
+                btn.disabled = true;
+            }
+        }
+    </script>
+</body>
+</html>

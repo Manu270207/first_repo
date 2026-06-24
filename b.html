@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>javascript</title>
+    </head>
+    <body>
+        <h1>javascript</h1>
+        <form>
+            <input type="number" id="nu1">
+            <input type="number" id="nu2">
+            <button type="button" onclick="display()">add</button>
+        </form>
+        
+        <p>Result: <span id="output"></span></p>
+
+        <script>
+            function display(){
+                // 1. Use 'const' or 'var', and get .value
+                // 2. Wrap in Number() to do math, not text combining
+                const a = Number(document.getElementById("nu1").value);
+                const b = Number(document.getElementById("nu2").value);
+                
+                const c = a + b;
+                
+                // 3. Display the result on the page
+                document.getElementById("output").innerHTML = c;
+            }
+        </script>
+    </body>
+</html>

@@ -1,0 +1,36 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\author{Maneesha Baigella }
+\title{Advanced Topics}
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+\section{Signal Processing}
+The convolution of two continuous-time signals $x(t)$ and $h(t)$ is:
+\begin{equation}
+y(t)=\int_{-\infty}^{\infty}x(\tau)h(t-\tau)d \tau.
+\end{equation}
+The Discrete Fourier Transform (DFT) is defined as:
+\begin{equation}
+X[k]=\sum_{n=0}^{N-1}x[n]e^{-i2 \pi kn/N}.
+\end{equation}
+Its inverse is given by:
+\begin{equation}
+x[n]=\frac{1}{N} \sum_{k=0}^{N-1}X[k]e^{i2 \pi kn/N}.
+\end{equation}
+\section{Partial Differential Equations}
+The heat equation, which describes the distribution of heat in a given region, is:
+\begin{equation}
+\frac{\partial u}{\partial t}=\alpha \nabla^2 u,
+\end{equation}
+where $\alpha$ is the thermal diffusivity.\\
+The wave equation is:
+\begin{equation}
+\frac{\partial^2 u}{\partial t^2}=c^2 \nabla^2 u,
+\end{equation}
+where c is the speed of the wave.
+\end{document}

@@ -1,0 +1,10 @@
+td{
+    text-align: center;
+    vertical-align: middle;
+    padding: 15px;
+}
+td input{
+    border-radius: 8px;
+    border: 1px solid black;
+    margin-bottom: 20px;
+}

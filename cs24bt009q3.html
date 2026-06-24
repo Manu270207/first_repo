@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="cs24bt009formbody.css">
+    <link rel="stylesheet" href="cs24bt009container.css">
+    <link rel="stylesheet" href="cs24bt009formgroup.css">
+    <link rel="stylesheet" href="cs24bt009formtable.css">
+    <link rel="stylesheet" href="cs24bt009formtablerows.css">
+    <link rel="stylesheet" href="cs24bt009formtabledata.css">
+    <link rel="stylesheet" href="cs24bt009submitbutton.css">
+</head>
+<body>
+    <div class="formbody">
+    <div class="container">
+        <form>
+            <h1>Registration Form</h1>
+            <div class="formgroup">
+                <label for="first-name">First Name:</label>
+                <input type="text" id="first-name" name="first-name" required>
+                <label for="last-name">Last Name:</label>
+                <input type="text" id="last-name" name="last-name" required>
+                <label for="dob">Date of Birth:</label>
+                <input type="date" id="dob" name="dob" required>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+                <label for="gender">Gender:</label>
+                <select id="gender" name="gender" required>
+                    <option value="" selected disabled>Select</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                </select>
+                <label for="address">Address:</label>
+                <textarea id="address" name="address" rows="4" cols="50"></textarea>
+                <label for="city">City:</label>
+                <input type="text" id="city" name="city">
+                <label for="pincode">Pincode:</label>
+                <input type="text" id="pincode" name="pincode" pattern="[0-9]{5,6}" title="Enter a valid pincode" required>
+                <label for="state">State:</label>
+                <input type="text" id="state" name="state" required>
+                <label for="country">Country:</label>
+                <input type="text" id="country" name="country" required>
+            </div>
+            <div class="formgroup">
+                <label>Hobbies:</label>
+                <div class="checkbox">
+                    <div>
+                    <input type="checkbox" id="hobby-reading" name="hobbies[]" value="reading">
+                    <label for="hobby-reading">Reading</label>
+                    </div>
+                    <div>
+                    <input type="checkbox" id="hobby-sports" name="hobbies[]" value="sports">
+                    <label for="hobby-sports">Sports</label>
+                    </div>
+                    <div>
+                    <input type="checkbox" id="hobby-music" name="hobbies[]" value="music">
+                    <label for="hobby-music">Music</label>
+                    </div>
+                </div>
+            </div>
+            <div class="formgroup">
+                <label>Type of User:</label>
+                <div class="radio">
+                    <div>
+                    <input type="radio" id="student" name="user-type" value="student">
+                    <label for="student">Student</label>
+                    </div>
+                    <div>
+                    <input type="radio" id="teacher" name="user-type" value="teacher">
+                    <label for="teacher">Teacher</label>
+                    </div>
+                    <div>
+                    <input type="radio" id="professional" name="user-type" value="professional">
+                    <label for="professional">Professional</label>
+                    </div>
+                </div>
+            </div>
+            <div class="formgroup">
+                <label>Qualification Details:</label>
+                <div class="table-container">
+                    <table class="table" Border="1">
+                        <tr>
+                            <th>&nbsp;</th> <th>Board</th>
+                            <th>Percentage</th>
+                            <th>Year of Passing
+                        </tr>
+                        <tr>
+                            <td>10th</td>
+                            <td><input type="text" name="board-10th"></td>
+                            <td><input type="text" name="perc-10th"></td>
+                            <td><input type="text" name="year-10th"></td>
+                        </tr>
+                        <tr>
+                            <td>12th</td>
+                            <td><input type="text" name="board-12th"></td>
+                            <td><input type="text" name="perc-12th"></td>
+                            <td><input type="text" name="year-12th"></td>
+                        </tr>
+                        <tr>
+                            <td>Graduation</td>
+                            <td><input type="text" name="board-grad"></td>
+                            <td><input type="text" name="perc-grad"></td>
+                            <td><input type="text" name="year-grad"></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="formgroup">
+                <button type="submit" class="button">Submit</button>
+            </div>
+        </form>
+    </div>
+    </div>
+</body>
+</html>

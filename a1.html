@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dynamic Stopwatch</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Custom style to make the numbers look like a digital clock */
+        #display {
+            font-family: 'Courier New', monospace; /* Monospace keeps numbers from jumping around */
+            font-size: 4rem;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body class="bg-light p-5">
+
+    <div class="container text-center mt-5">
+        <div class="card shadow">
+            <div class="card-body p-5">
+                <h2 class="card-title text-muted mb-4">JS Stopwatch</h2>
+
+                <div id="display" class="mb-4">00:00:00.00</div>
+
+                <div class="btn-group" role="group">
+                    <button id="toggleBtn" class="btn btn-primary btn-lg px-4" onclick="toggleTimer()">Start</button>
+                    
+                    <button id="resetBtn" class="btn btn-danger btn-lg px-4" onclick="resetTimer()">Reset</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Variables ---
+        let timerInterval = null; // Stores the ID of the interval so we can stop it
+        let isRunning = false;    // Tracks if the watch is running or stopped
+        
+        // Time counters
+        let hours = 0;
+        let minutes = 0;
+        let seconds = 0;
+        let milliseconds = 0;
+
+        // --- 1. The Main Loop (Runs every 10ms) ---
+        function updateTime() {
+            // Increment milliseconds (we treat 1 unit as 10ms for simplicity)
+            milliseconds++;
+
+            // Logic to roll over time
+            if (milliseconds >= 100) { // 100 * 10ms = 1000ms = 1 second
+                milliseconds = 0;
+                seconds++;
+                changeColor(); // Requirement: Change color (doing it every second is better for eyes!)
+            }
+            if (seconds >= 60) {
+                seconds = 0;
+                minutes++;
+            }
+            if (minutes >= 60) {
+                minutes = 0;
+                hours++;
+            }
+
+            // Update the HTML text
+            document.getElementById("display").innerHTML = formatTime();
+        }
+
+        // --- 2. Formatting Helper (HH:MM:SS.mm) ---
+        function formatTime() {
+            // padStart(2, '0') adds a '0' if the number is less than 10 (e.g., 9 -> 09)
+            let h = hours.toString().padStart(2, '0');
+            let m = minutes.toString().padStart(2, '0');
+            let s = seconds.toString().padStart(2, '0');
+            let ms = milliseconds.toString().padStart(2, '0');
+
+            return `${h}:${m}:${s}.${ms}`;
+        }
+
+        // --- 3. Toggle Logic (Start/Stop) ---
+        function toggleTimer() {
+            const btn = document.getElementById("toggleBtn");
+
+            if (!isRunning) {
+                // START
+                // Run updateTime function every 10 milliseconds
+                timerInterval = setInterval(updateTime, 10);
+                
+                // Update Button Look
+                btn.innerHTML = "Stop";
+                btn.className = "btn btn-warning btn-lg px-4"; // Change color to warning
+                isRunning = true;
+            } else {
+                // STOP
+                // Stop the interval
+                clearInterval(timerInterval);
+                
+                // Update Button Look
+                btn.innerHTML = "Start";
+                btn.className = "btn btn-primary btn-lg px-4"; // Change color back to blue
+                isRunning = false;
+            }
+        }
+
+        // --- 4. Reset Logic ---
+        function resetTimer() {
+            // Stop the timer first
+            clearInterval(timerInterval);
+            isRunning = false;
+
+            // Reset variables
+            hours = 0; minutes = 0; seconds = 0; milliseconds = 0;
+
+            // Reset Display
+            document.getElementById("display").innerHTML = "00:00:00.00";
+            document.getElementById("display").style.color = "#333"; // Reset color to black
+
+            // Reset Button Text
+            const btn = document.getElementById("toggleBtn");
+            btn.innerHTML = "Start";
+            btn.className = "btn btn-primary btn-lg px-4";
+        }
+
+        // --- 5. Random Color Generator ---
+        function changeColor() {
+            // Generates a random Hex color
+            const randomColor = '#' + Math.floor(Math.random()*16777215).toString(16);
+            document.getElementById("display").style.color = randomColor;
+        }
+    </script>
+</body>
+</html>

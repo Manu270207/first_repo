@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>javascript</title>
+    </head>
+    <body>
+        <h1>
+            javascript
+        </h1>
+        <button onclick="display()">toggle text</button>
+        <p id="demo" style="display: none;">this text is hidden</p>
+        <script>
+            function display(){
+                var e = document.getElementById("demo");
+                if (e.style.display==="none"){
+                    e.style.display = "block";
+                }
+                else{
+                    e.style.display = "none";
+                }
+            }
+        </script>
+    </body>
+</html>

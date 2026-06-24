@@ -1,0 +1,33 @@
+.formgroup{
+    padding: 10px;
+    border: 1px solid #ccc;
+
+}
+.formgroup label{
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+.formgroup input[type="text"],.formgroup input[type="date"],.formgroup input[type="email"],.formgroup select,.formgroup textarea{
+    padding: 10px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    background-color: whitesmoke;
+    display: flex;
+    justify-items: stretch;
+    width: 100%;
+}
+.checkbox , .radio{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.checkbox div , .radio div {
+    display: flex;
+    align-items: center;
+}
+.checkbox label , .radio label{
+    display: inline;
+    margin-left: 5px;
+    font-weight: normal;
+}
